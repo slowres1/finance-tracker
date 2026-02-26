@@ -12,3 +12,12 @@ class Transaction:
 
     def tabulated_str(self):
         return(f'{'Income' if self.income == True else 'Expense':<8}| £{self.value:>10.2f}| {self.category:<20}| {self.date:<10}')
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'value': self.value,
+            'category': self.category,
+            'date': self.date,
+            'income': self.income
+        }

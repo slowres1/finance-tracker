@@ -40,8 +40,8 @@ from datetime import datetime
 
 class LogController:
     """Contains logic for generating transactions and validating inputs into log"""
-
-    storageController = StorageController('test.txt')
+    def __init__(self):
+        self.storageController = StorageController('test.txt')
 
     def new_transaction_from_input(self, log, income_expense = True):
         validator = Validator()
@@ -53,36 +53,19 @@ class LogController:
         )
         log.add_transaction_to_log(new_transaction)
 
-    def save_transaction_to_file(self, transaction, storageController):
-        storageController.save_to_file()
-
-        
-    # def summary(self):
-    #     total_income = sum([item.value for item in self.log if item.income == True])
-    #     total_expense = sum([item.value for item in self.log if item.income == False])
-    #     print('-'*80)
-    #     print(f'Total Income   | £{total_income:>10.2f}')
-    #     print(f'Total Expenses | £{total_expense:>10.2f}')
-    #     print(f'Net            | £{total_income - total_expense:>10.2f}')
-    #     print('-'*80,end='\n\n')
-    #     input('Press any key to return')
-            
-    # def _add_test_transactions(self):
-    #     for i in range(5):
-
-    #         new_transaction = Transaction('test',random.randint(1,5000),'test category','now',True if random.randint(1,2) == 1 else False)
-    #         self.log.append(new_transaction)
-    #         self.append_to_file('log.txt','\n' + new_transaction.__str__())
+    def save_transaction_to_file(self, transaction):
+        self.storageController.save_to_file(transaction.to_dict())
 
 log = Log()
 control = LogController()
 
 log.add_transaction_to_log(Transaction(500,'test','today',True))
-control.new_transaction_from_input(log)
+# control.new_transaction_from_input(log)
 
 # print(log.get_transaction_by_id(1))
 log.display_all_transactions()
 
-log.remove_transaction(log.get_transaction_by_id(1))
+# log.remove_transaction(log.get_transaction_by_id(1))
+# log.display_all_transactions()
 
-log.display_all_transactions()
+control.save_transaction_to_file(log.get_transaction_by_id(1))

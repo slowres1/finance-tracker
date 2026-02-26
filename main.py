@@ -1,16 +1,5 @@
 
-class TextFileManager:
-    def setup_file(self,file):
-        with open(file,'w') as f:
-            f.write(f'Type    | Name                |      Value | Category            | Date\n' + '-'*80)
 
-    def append_to_file(self,file,text):
-        with open(file,'a') as f:
-            f.write(text)
-
-    def read_file(self,file):
-        with open(file) as f:
-            return f
 
 
 def main():
