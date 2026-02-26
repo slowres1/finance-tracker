@@ -1,10 +1,12 @@
 from controller import Controller
+from displayController import Display
 
 def main():
     control = Controller()
-    
+    display = Display()
+
     menu_options = ['Add income',
-                    'Add an expense',
+                    'Add expense',
                     'View transactions',
                     'View summary',
                     'View by category',
@@ -33,15 +35,16 @@ def main():
         match menu_indexed[user_input]:
             case 'Add income':
                 new_transaction = control.new_transaction_from_input(income_expense=True)
-                print(f'Added: {new_transaction} to log.')
+                display.added_to_log_message(new_transaction)
             case 'Add expense':
                 new_transaction = control.new_transaction_from_input(income_expense=False)
-                print(f'Added: {new_transaction} to log.')
+                display.added_to_log_message(new_transaction)
             case 'View transactions':
-                control.display_all_transactions()
+                display.show_all_transactions(control.log.log)
             case 'View summary':
-                # ledger.summary()
-                continue
+                display.show_summary_table(control.get_summary())
+            case 'View by category':
+                display.show_category_table(control.get_total_by_category())
             case 'add test transactions':
                 # ledger._add_test_transactions()
                 continue
@@ -51,18 +54,4 @@ def main():
         input('Press any key to return')
 
 if __name__ == '__main__':
-
     main()
-
-    # control = Controller()
-
-    # # log.add_transaction_to_log(Transaction(500,'test','today',True))
-    # # log.add_transaction_to_log(Transaction(400,'test','today',True))
-    # # log.add_transaction_to_log(Transaction(5340,'test','tomorrow',True))
-    # # log.add_transaction_to_log(Transaction(60,'test','today',False))
-
-    # # log.display_all_transactions()
-
-    # control.load_transactions_from_file()
-
-    # control.save_transactions_to_file()

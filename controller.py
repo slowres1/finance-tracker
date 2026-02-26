@@ -42,6 +42,27 @@ class Controller:
         for transaction in transaction_list:
             self.new_transaction_from_dict(transaction)
 
-    def display_all_transactions(self):
+    def get_summary(self):
+        def get_total(income_expense):
+            return sum([transaction.value for transaction in self.log.log if transaction.income == income_expense])
+
+        return {
+            'income':get_total(True),
+            'expense':get_total(False),
+            'net':get_total(True)-get_total(False),
+        }
+        
+    def get_total_by_category(self):
+        category_totals = {}
         for transaction in self.log.log:
-            print(transaction)
+            cat = transaction.category.lower()
+            if cat not in category_totals:
+                category_totals[cat] = {}
+
+            category_totals[cat]['count'] = category_totals[cat].get('count', 0) + 1
+            category_totals[cat]['sum'] = category_totals[cat].get('sum', 0) + transaction.value * (1 if transaction.income is True else -1)
+
+        return category_totals
+
+        # total_income = sum([transaction.value for transaction in self.log.log if transaction.income == True])
+        # total_expense = sum([item.value for item in self.log if item.income == False])
