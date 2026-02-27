@@ -4,6 +4,11 @@ class Display:
         fn()
         print('-'*length)
 
+    def show_menu(self, menu_indexed):
+        for key,item in menu_indexed.items():
+            print(f'{key}: {item}')        
+        
+
     def added_to_log_message(self, transaction):
         print(f'Added: {transaction} to log.')
 

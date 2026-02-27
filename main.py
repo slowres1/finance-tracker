@@ -5,12 +5,16 @@ def main():
     control = Controller()
     display = Display()
 
+    new_transaction = None
+
     menu_options = ['Add income',
                     'Add expense',
                     'View transactions',
                     'View summary',
                     'View by category',
                     'Exit application',
+                    'Save to file',
+                    'Load from file'
                     ]
     
     menu_indexed = {}
@@ -19,11 +23,8 @@ def main():
 
     while True:
 
-        new_transaction = None
+        display.show_menu(menu_indexed)
 
-        for key,item in menu_indexed.items():
-            print(f'{key}: {item}')        
-        
         try:
             user_input = int(input('Select an option from the menu above: '))
         except:
@@ -31,7 +32,7 @@ def main():
             continue
 
         print()
-        
+
         match menu_indexed[user_input]:
             case 'Add income':
                 new_transaction = control.new_transaction_from_input(income_expense=True)
@@ -45,9 +46,14 @@ def main():
                 display.show_summary_table(control.get_summary())
             case 'View by category':
                 display.show_category_table(control.get_total_by_category())
-            case 'add test transactions':
-                # ledger._add_test_transactions()
-                continue
+            case 'Save to file':
+                control.save_transactions_to_file(
+                    overwrite = True if input('Overwrite existing data? (y/n)') == 'y' else False)
+                # can we have a feature that checks if existing transactions match transactions in log?
+            case 'Load from file':
+                control.load_transactions_from_file()
+            case 'Clear':
+                pass
             case 'Exit application':
                 break
 

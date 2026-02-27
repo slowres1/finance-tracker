@@ -7,7 +7,7 @@ from log import Log
 class Controller:
     """Contains logic for generating transactions and validating inputs into log"""
     def __init__(self):
-        self.storageController = StorageController('test.txt')
+        self.storageController = StorageController('saved.txt')
         self.validator = Validator()
         self.log = Log()
 
@@ -34,8 +34,11 @@ class Controller:
     def save_transactions_to_file(self,overwrite=False):
         if overwrite is True:
             self.storageController.clear_file()
+        existing_data = self.storageController.load_from_file()
         for transaction in self.log.log:
-            self.storageController.save_to_file(transaction.to_dict())
+            if transaction.to_dict() not in existing_data:
+                self.storageController.save_to_file(transaction.to_dict())
+
 
     def load_transactions_from_file(self):
         transaction_list = self.storageController.load_from_file()

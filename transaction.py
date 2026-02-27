@@ -15,7 +15,6 @@ class Transaction:
 
     def to_dict(self):
         return {
-            'id': self.id,
             'value': self.value,
             'category': self.category,
             'date': self.date,
