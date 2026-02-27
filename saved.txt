@@ -1,4 +1,0 @@
-{"value": 500.0, "category": "monkeys", "date": "2026-02-27  13:05", "income": true}
-{"value": 40.0, "category": "chimpoids", "date": "2026-02-27  13:05", "income": false}
-{"value": 1.0, "category": "bean", "date": "2026-02-27  13:06", "income": true}
-{"value": 600.0, "category": "Chimnular", "date": "2026-02-27  13:06", "income": true}
